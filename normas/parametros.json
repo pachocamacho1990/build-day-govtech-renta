@@ -1,0 +1,21 @@
+{
+  "nota": "Parámetros que usa el validador para recalcular el caso dorado. Están en UVT y resumen la versión del Estatuto Tributario vigente para el año gravable 2025 tras la Ley 2277 de 2022. Un experto debe verificarlos contra el texto oficial antes de usarlos fuera del Build Day.",
+  "anio_gravable": 2025,
+  "deduccion_dependientes": {"porcentaje": 0.10, "tope_anual_uvt": 384, "articulo": "387"},
+  "deduccion_intereses_vivienda": {"tope_anual_uvt": 1200, "articulo": "119"},
+  "renta_exenta_afc": {"porcentaje_ingreso": 0.30, "tope_anual_uvt": 3800, "articulo": "126-4"},
+  "renta_exenta_25_laboral": {"porcentaje": 0.25, "tope_anual_uvt": 790, "articulo": "206"},
+  "limite_exentas_deducciones": {"porcentaje": 0.40, "tope_anual_uvt": 1340, "articulo": "336"},
+  "tarifa_art_241": {
+    "articulo": "241",
+    "tramos": [
+      {"desde": 0, "hasta": 1090, "marginal": 0.00, "base_uvt": 0},
+      {"desde": 1090, "hasta": 1700, "marginal": 0.19, "base_uvt": 0},
+      {"desde": 1700, "hasta": 4100, "marginal": 0.28, "base_uvt": 116},
+      {"desde": 4100, "hasta": 8670, "marginal": 0.33, "base_uvt": 788},
+      {"desde": 8670, "hasta": 18970, "marginal": 0.35, "base_uvt": 2296},
+      {"desde": 18970, "hasta": 31000, "marginal": 0.37, "base_uvt": 5901},
+      {"desde": 31000, "hasta": null, "marginal": 0.39, "base_uvt": 10352}
+    ]
+  }
+}

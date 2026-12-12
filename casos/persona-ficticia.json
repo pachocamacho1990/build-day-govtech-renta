@@ -1,0 +1,14 @@
+{
+  "id": "persona-ficticia",
+  "descripcion": "Asalariada residente, año gravable 2025. Caso 100% ficticio para el Build Day.",
+  "anio_gravable": 2025,
+  "unidad": "UVT",
+  "relato": "En 2025 fui asalariada: gané 3.600 UVT en salarios, me descontaron 300 UVT de aportes obligatorios a pensión, tengo un hijo que depende de mí, pagué 400 UVT de intereses de vivienda y ahorré 400 UVT en una cuenta AFC. ¿Cuánto impuesto de renta me toca?",
+  "datos": {
+    "ingresos_laborales": 3600,
+    "aportes_obligatorios_pension": 300,
+    "dependientes": 1,
+    "intereses_vivienda_pagados": 400,
+    "aportes_afc": 400
+  }
+}

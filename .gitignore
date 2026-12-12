@@ -1,0 +1,4 @@
+node_modules/
+corridas/
+resultados/*.json
+.DS_Store

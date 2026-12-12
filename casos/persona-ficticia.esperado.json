@@ -1,0 +1,18 @@
+{
+  "id": "persona-ficticia",
+  "nota": "Caso dorado. Los agentes NO deben leer este archivo. Valores en UVT, tolerancia 0,5 UVT. Debe revisarlo un experto en tributación antes de usarlo como referencia oficial.",
+  "renglones": [
+    {"clave": "ingresos_brutos", "valor": 3600, "articulos": ["103"]},
+    {"clave": "ingresos_no_constitutivos", "valor": 300, "articulos": ["55"]},
+    {"clave": "renta_liquida", "valor": 3300, "articulos": ["26"]},
+    {"clave": "deduccion_dependientes", "valor": 360, "articulos": ["387"]},
+    {"clave": "deduccion_intereses_vivienda", "valor": 400, "articulos": ["119"]},
+    {"clave": "renta_exenta_afc", "valor": 400, "articulos": ["126-4"]},
+    {"clave": "renta_exenta_25_laboral", "valor": 535, "articulos": ["206"]},
+    {"clave": "exentas_y_deducciones_solicitadas", "valor": 1695, "articulos": ["336"]},
+    {"clave": "limite_40", "valor": 1320, "articulos": ["336"]},
+    {"clave": "exentas_y_deducciones_aceptadas", "valor": 1320, "articulos": ["336"]},
+    {"clave": "renta_liquida_gravable", "valor": 1980, "articulos": ["336"]},
+    {"clave": "impuesto", "valor": 194.4, "articulos": ["241"]}
+  ]
+}
