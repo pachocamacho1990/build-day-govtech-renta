@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Prepara el espacio de trabajo del agente: SPEC, reglas, conector de Croma y los datos del caso, sin el caso dorado.
+// Prepara la carpeta de trabajo del agente: SPEC, reglas, conector de Croma, verificador del loop con su hook de parada,
+// casos de práctica (con respuesta) y el caso real (sin respuesta).
 // Uso: npm run iniciar
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,12 +9,20 @@ import { fileURLToPath } from 'node:url';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(raiz, 'trabajo');
 if (fs.existsSync(dir)) { console.error('Ya existe la carpeta trabajo/. Bórrala si quieres empezar de cero.'); process.exit(1); }
-fs.mkdirSync(path.join(dir, 'casos'), { recursive: true });
-for (const f of ['SPEC.md', 'CLAUDE.md']) fs.copyFileSync(path.join(raiz, f), path.join(dir, f));
-fs.copyFileSync(path.join(raiz, 'config', 'mcp-croma.json'), path.join(dir, '.mcp.json'));
-for (const f of fs.readdirSync(path.join(raiz, 'casos')).filter(f => !f.includes('.esperado.'))) fs.copyFileSync(path.join(raiz, 'casos', f), path.join(dir, 'casos', f));
+const cp = (de, a) => { fs.mkdirSync(path.dirname(path.join(dir, a)), { recursive: true }); fs.copyFileSync(path.join(raiz, de), path.join(dir, a)); };
+
+cp('SPEC.md', 'SPEC.md');
+cp('CLAUDE.md', 'CLAUDE.md');
+cp('config/mcp-croma.json', '.mcp.json');
+cp('harness/verificar.mjs', 'verificar.mjs');
+cp('harness/settings.json', '.claude/settings.json');
+cp('casos/persona-ficticia.json', 'casos/persona-ficticia.json');
+for (const f of fs.readdirSync(path.join(raiz, 'casos', 'practica'))) cp(`casos/practica/${f}`, `practica/${f}`);
+for (const d of ['solucion', 'salida', 'loop']) fs.mkdirSync(path.join(dir, d), { recursive: true });
+fs.writeFileSync(path.join(dir, 'loop', 'bitacora.md'), '# Bitácora del loop\n\nCada ciclo: qué falló, la hipótesis y el cambio.\n');
+
 console.log(`
-Espacio de trabajo listo en trabajo/
+Carpeta de trabajo lista en trabajo/
 
   cd trabajo
   git init -q && git add . && git commit -qm "spec"
@@ -21,7 +30,7 @@ Espacio de trabajo listo en trabajo/
 
 Prompt de arranque:
 
-  Lee SPEC.md y CLAUDE.md y construye el asistente de renta de forma autónoma, hito por hito. Usa Croma para toda norma que cites. No me hagas preguntas.
+  Lee SPEC.md y CLAUDE.md. Escribe el motor de liquidación en solucion/ y trabaja en loop con node verificar.mjs hasta que esté en verde, consultando Croma para toda norma que cites. Luego construye la interfaz y el informe. No me hagas preguntas.
 
 Al terminar, desde la raíz del repo:
 

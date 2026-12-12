@@ -1,0 +1,13 @@
+{
+  "id": "practica-2",
+  "descripcion": "Asalariada con ingresos bajos y sin deducciones: pone a prueba el tramo sin impuesto. Caso ficticio de práctica.",
+  "anio_gravable": 2025,
+  "unidad": "UVT",
+  "datos": {
+    "ingresos_laborales": 1500,
+    "aportes_obligatorios_pension": 120,
+    "dependientes": 0,
+    "intereses_vivienda_pagados": 0,
+    "aportes_afc": 0
+  }
+}

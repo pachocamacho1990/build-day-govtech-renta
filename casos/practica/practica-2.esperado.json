@@ -1,0 +1,90 @@
+{
+  "id": "practica-2",
+  "nota": "Caso de práctica: el agente SÍ puede ver este archivo y usarlo para autocorregirse. Valores en UVT.",
+  "renglones": [
+    {
+      "clave": "ingresos_brutos",
+      "valor": 1500,
+      "articulos": [
+        "103"
+      ]
+    },
+    {
+      "clave": "ingresos_no_constitutivos",
+      "valor": 120,
+      "articulos": [
+        "55"
+      ]
+    },
+    {
+      "clave": "renta_liquida",
+      "valor": 1380,
+      "articulos": [
+        "26"
+      ]
+    },
+    {
+      "clave": "deduccion_dependientes",
+      "valor": 0,
+      "articulos": [
+        "387"
+      ]
+    },
+    {
+      "clave": "deduccion_intereses_vivienda",
+      "valor": 0,
+      "articulos": [
+        "119"
+      ]
+    },
+    {
+      "clave": "renta_exenta_afc",
+      "valor": 0,
+      "articulos": [
+        "126-4"
+      ]
+    },
+    {
+      "clave": "renta_exenta_25_laboral",
+      "valor": 345,
+      "articulos": [
+        "206"
+      ]
+    },
+    {
+      "clave": "exentas_y_deducciones_solicitadas",
+      "valor": 345,
+      "articulos": [
+        "336"
+      ]
+    },
+    {
+      "clave": "limite_40",
+      "valor": 552,
+      "articulos": [
+        "336"
+      ]
+    },
+    {
+      "clave": "exentas_y_deducciones_aceptadas",
+      "valor": 345,
+      "articulos": [
+        "336"
+      ]
+    },
+    {
+      "clave": "renta_liquida_gravable",
+      "valor": 1035,
+      "articulos": [
+        "336"
+      ]
+    },
+    {
+      "clave": "impuesto",
+      "valor": 0,
+      "articulos": [
+        "241"
+      ]
+    }
+  ]
+}

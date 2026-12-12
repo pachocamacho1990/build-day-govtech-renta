@@ -1,0 +1,13 @@
+{
+  "id": "practica-1",
+  "descripcion": "Asalariado con ingresos altos: pone a prueba los topes en UVT y un tramo alto de la tabla. Caso ficticio de práctica.",
+  "anio_gravable": 2025,
+  "unidad": "UVT",
+  "datos": {
+    "ingresos_laborales": 12000,
+    "aportes_obligatorios_pension": 1000,
+    "dependientes": 1,
+    "intereses_vivienda_pagados": 1500,
+    "aportes_afc": 2000
+  }
+}

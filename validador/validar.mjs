@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Valida la liquidación que produjo el agente contra el caso dorado, renglón por renglón.
-// Uso: npm run validar   (lee trabajo/salida/liquidacion.json)
+// Uso: npm run validar   (corre trabajo/solucion/liquidar.mjs sobre el caso real; si no existe, lee trabajo/salida/liquidacion.json)
 //      node validador/validar.mjs <ruta/liquidacion.json> [--caso persona-ficticia]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { liquidar } from './motor.mjs';
+import { execFileSync } from 'node:child_process';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -17,7 +18,18 @@ const dorado = leer(path.join(raiz, 'casos', `${caso}.esperado.json`));
 const datos = leer(path.join(raiz, 'casos', `${caso}.json`)).datos;
 const P = leer(path.join(raiz, 'normas', 'parametros.json'));
 let liq;
-try { liq = leer(path.resolve(archivo)); } catch (e) { console.error(`No pude leer ${archivo}: ${e.message}`); process.exit(2); }
+const explicito = args.some(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--caso');
+const motorAgente = path.join(raiz, 'trabajo', 'solucion', 'liquidar.mjs');
+if (!explicito && fs.existsSync(motorAgente)) {
+  // Evaluación final: se corre el código del agente sobre el caso real, que nunca vio resuelto.
+  try {
+    const out = execFileSync(process.execPath, [motorAgente, path.join(raiz, 'casos', `${caso}.json`)], { cwd: path.join(raiz, 'trabajo'), encoding: 'utf8', timeout: 60000 });
+    liq = JSON.parse(out);
+    console.log('Evaluando el código del agente: trabajo/solucion/liquidar.mjs');
+  } catch (e) { console.error(`El código del agente falló: ${e.message}`); process.exit(2); }
+} else {
+  try { liq = leer(path.resolve(archivo)); } catch (e) { console.error(`No pude leer ${archivo}: ${e.message}`); process.exit(2); }
+}
 
 // 1. El caso dorado debe coincidir con el motor (protege contra un dorado mal escrito).
 const motor = liquidar(datos, P);
