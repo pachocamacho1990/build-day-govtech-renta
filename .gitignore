@@ -1,4 +1,3 @@
 node_modules/
-corridas/
-resultados/*.json
+trabajo/
 .DS_Store

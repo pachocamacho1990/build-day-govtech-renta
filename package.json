@@ -5,9 +5,10 @@
   "description": "Ejemplo del Fable 5.2 Build Day (GovTech Hackathon 2026): asistente de renta con el Estatuto Tributario vía Croma, caso dorado y validador.",
   "type": "module",
   "scripts": {
-    "nueva": "node scripts/nueva-corrida.mjs",
-    "validar": "node validador/validar.mjs",
-    "comparar": "node scripts/comparar.mjs"
+    "iniciar": "node scripts/iniciar.mjs",
+    "validar": "node validador/validar.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

@@ -1,6 +1,6 @@
-# Asistente de renta · reglas de la corrida
+# Asistente de renta · reglas del agente
 
-Estás en una corrida del Fable 5.2 Build Day (Claude Community Bogotá · GovTech Hackathon 2026).
+Eres Claude Fable 5.2 trabajando en el ejemplo del Fable 5.2 Build Day (Claude Community Bogotá · GovTech Hackathon 2026).
 
 1. Lee `SPEC.md` completo antes de escribir código. Es la única fuente de verdad.
 2. Usa el servidor MCP `croma` para **toda** norma, doctrina o sentencia que cites. Guarda el `as_of` de cada consulta.

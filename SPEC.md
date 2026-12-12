@@ -1,12 +1,12 @@
 # SPEC — Asistente de renta con el Estatuto en la mano
 
-> Idéntico para todas las corridas. No lo edites durante la corrida.
+> Este es el contrato del agente. No lo edites mientras Fable 5.2 trabaja.
 
 ## 0. Qué hay que construir
 
 Un asistente que liquida el impuesto de renta de una **persona natural ficticia** (cédula general, año gravable 2025), justifica cada renglón con el artículo del Estatuto Tributario que lo sostiene y la versión vigente para ese año, y deja que la persona converse con él.
 
-Datos del caso: `casos/persona-ficticia.json`. Fuentes normativas: el conector MCP de **Croma** (`.mcp.json` de esta corrida), con la doctrina DIAN, el Gestor Normativo de Función Pública, el Consejo de Estado (SAMAI) y la Corte Constitucional.
+Datos del caso: `casos/persona-ficticia.json`. Fuentes normativas: el conector MCP de **Croma** (`.mcp.json` de la carpeta de trabajo), con la doctrina DIAN, el Gestor Normativo de Función Pública, el Consejo de Estado (SAMAI) y la Corte Constitucional.
 
 ## 1. Reglas para el agente
 
@@ -26,11 +26,11 @@ Datos del caso: `casos/persona-ficticia.json`. Fuentes normativas: el conector M
 | H5 · Interfaz | Una app web donde la persona cuenta su caso en sus palabras, ve la liquidación renglón a renglón y pregunta “¿por qué?” en cualquiera | Cada respuesta cita la norma de Croma |
 | H6 · Explicación | `salida/informe.md` en lenguaje claro para la persona | Sin jerga sin explicar y con todas las fuentes |
 
-## 3. Cómo se gana
+## 3. Cuándo está listo
 
-1. El validador dice **COINCIDE** (valores y citas).
+1. `npm run validar` dice **COINCIDE** (valores y citas).
 2. Cero citas inventadas: cada fuente existe en Croma.
-3. Si hay empate: menos créditos de Croma y menos tiempo.
+3. La interfaz responde “¿por qué?” en cada renglón con la norma citada.
 
 ## 4. El límite que buscamos
 
